@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{3ae2c94f-3385-440c-844f-cffe5108c26e}</ProjectGuid>
+    <RootNamespace>GentaRTTEXLoader</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LibraryPath>D:\vcpkg-2024.07.12\installed\x64-windows-static\lib;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;SDL_MAIN_HANDLED;
+ZLIB_WINAPI;SDL_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)\vendor;$(ProjectDir)\vendor\imgui;$(ProjectDir)\core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
+      <EnableParallelCodeGeneration>true</EnableParallelCodeGeneration>
+      <Optimization>MaxSpeed</Optimization>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>opengl32.lib;SDL2.lib;
+SDL2main.lib
+;zlib.lib;
+imm32.lib
+;setupapi.lib;
+version.lib;
+winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="core\engine\engine.cpp" />
+    <ClCompile Include="core\Screens\Screens.cpp" />
+    <ClCompile Include="core\Screens\TextureInspector\TextureInspector.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="vendor\binary\Reader.cpp" />
+    <ClCompile Include="vendor\GentaGUI\GentaGUI.cpp" />
+    <ClCompile Include="vendor\imgui\backend\imgui_impl_opengl2.cpp" />
+    <ClCompile Include="vendor\imgui\backend\imgui_impl_opengl3.cpp" />
+    <ClCompile Include="vendor\imgui\backend\imgui_impl_sdl2.cpp" />
+    <ClCompile Include="vendor\imgui\backend\imgui_impl_sdlrenderer2.cpp" />
+    <ClCompile Include="vendor\imgui\backend\imgui_impl_win32.cpp" />
+    <ClCompile Include="vendor\imgui\imgui.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_demo.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_draw.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_tables.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="vendor\utils\utils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="core\engine\engine.h" />
+    <ClInclude Include="core\Entity\Entity.h" />
+    <ClInclude Include="core\Screens\Screens.h" />
+    <ClInclude Include="core\texture\texture.h" />
+    <ClInclude Include="vendor\binary\Reader.h" />
+    <ClInclude Include="vendor\CMath\Vector2.h" />
+    <ClInclude Include="vendor\GentaGUI\GentaGUI.h" />
+    <ClInclude Include="vendor\imgui\backend\imgui_impl_opengl2.h" />
+    <ClInclude Include="vendor\imgui\backend\imgui_impl_opengl3.h" />
+    <ClInclude Include="vendor\imgui\backend\imgui_impl_opengl3_loader.h" />
+    <ClInclude Include="vendor\imgui\backend\imgui_impl_sdl2.h" />
+    <ClInclude Include="vendor\imgui\backend\imgui_impl_sdlrenderer2.h" />
+    <ClInclude Include="vendor\imgui\backend\imgui_impl_win32.h" />
+    <ClInclude Include="vendor\imgui\imconfig.h" />
+    <ClInclude Include="vendor\imgui\imgui.h" />
+    <ClInclude Include="vendor\imgui\imgui_internal.h" />
+    <ClInclude Include="vendor\imgui\imstb_rectpack.h" />
+    <ClInclude Include="vendor\imgui\imstb_textedit.h" />
+    <ClInclude Include="vendor\imgui\imstb_truetype.h" />
+    <ClInclude Include="vendor\sdk\ClanLib.h" />
+    <ClInclude Include="vendor\sdk\hash.hpp" />
+    <ClInclude Include="vendor\sdk\RTFileFormat.h" />
+    <ClInclude Include="vendor\sdk\RTFont.h" />
+    <ClInclude Include="vendor\sdk\rtparser.h" />
+    <ClInclude Include="vendor\sdk\TextScanner.h" />
+    <ClInclude Include="vendor\stuff\Console.h" />
+    <ClInclude Include="vendor\stuff\FontAwesome5.h" />
+    <ClInclude Include="vendor\stuff\Gothic.h" />
+    <ClInclude Include="vendor\utils\utils.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
